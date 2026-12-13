@@ -6,13 +6,13 @@
 **本仓库为发行仓库**：提供 Docker 镜像部署文件与完整文档，不包含源代码。
 本项目不开源，保留所有权利，详见 [LICENSE](LICENSE)。问题反馈与需求建议请提 [Issues](../../issues)。
 
-## 当前版本：2.4.50
+## 当前版本：2.4.52
 
-本次更新优化能源实时读数：设备卡片已承载的电压、电流等读数从概览去重，独立读数集中到能源页；实时读数卡片优先显示物理设备名，副标题展示读数类型与房间，离线读数仍保留查看入口。首页能源继续显示当前功率与今日电量，点击直接进入能源页。
+本次更新改进了设备控制反馈、报警显示和多家庭切换。设备卡片与详情浮窗使用相同的状态，控制失败或超时时回到最近一次上报值；未恢复的报警优先显示。多通道网关更准确地区分名称相近的读数，连续调整卡片顺序时按顺序保存。
 
-详细变更与升级注意事项见 [更新日志](CHANGELOG.md#2450--2026-11-03)。
+详细变更与升级注意事项见 [更新日志](CHANGELOG.md#2452--2026-12-13)。
 
-发布镜像：`jeesa/tongtang:2.4.50`、`jeesa/tongtang-web:2.4.50`、`jeesa/tongtang-api:2.4.50`、`jeesa/tongtang-mt:2.4.50`，均支持 `linux/amd64` 和 `linux/arm64`。`latest` 与对应版本清单一致，已重新拉取验证；HomeKit 原生侧车复用 API 镜像。
+发布镜像：`jeesa/tongtang:2.4.52`、`jeesa/tongtang-web:2.4.52`、`jeesa/tongtang-api:2.4.52`、`jeesa/tongtang-mt:2.4.52`，均支持 `linux/amd64` 和 `linux/arm64`。`latest` 与对应版本清单一致；HomeKit 原生侧车复用 API 镜像。
 
 已有部署保留数据卷及 APP_SECRET，使用原 compose 配置执行 `docker compose pull`、`docker compose up -d`；一体化部署为两条命令均加上 `-f docker-compose.allinone.yml`。静态侧车应一并更新，更新前建议备份数据卷。
 
