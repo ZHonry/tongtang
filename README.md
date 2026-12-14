@@ -6,13 +6,13 @@
 **本仓库为发行仓库**：提供 Docker 镜像部署文件与完整文档，不包含源代码。
 本项目不开源，保留所有权利，详见 [LICENSE](LICENSE)。问题反馈与需求建议请提 [Issues](../../issues)。
 
-## 当前版本：2.4.52
+## 当前版本：2.4.53
 
-本次更新改进了设备控制反馈、报警显示和多家庭切换。设备卡片与详情浮窗使用相同的状态，控制失败或超时时回到最近一次上报值；未恢复的报警优先显示。多通道网关更准确地区分名称相近的读数，连续调整卡片顺序时按顺序保存。
+Home Assistant 重启后，同堂会在重连时自动补读已有设备的状态。同步时，仍在 HA 注册表中但暂时没有上报状态的实体会保留授权和显示偏好。组合子设备没有单独设置区域时，可以继承父设备的房间。
 
-详细变更与升级注意事项见 [更新日志](CHANGELOG.md#2452--2026-12-13)。
+如果子设备此前落入「未分配」，请等 HA 和相关集成启动完成，再由管理员执行一次「同步实体与房间」。仅为刷新状态无需手动同步。详见 [更新日志](CHANGELOG.md#2453--2026-12-14)。
 
-发布镜像：`jeesa/tongtang:2.4.52`、`jeesa/tongtang-web:2.4.52`、`jeesa/tongtang-api:2.4.52`、`jeesa/tongtang-mt:2.4.52`，均支持 `linux/amd64` 和 `linux/arm64`。`latest` 与对应版本清单一致；HomeKit 原生侧车复用 API 镜像。
+发布镜像：`jeesa/tongtang:2.4.53`、`jeesa/tongtang-web:2.4.53`、`jeesa/tongtang-api:2.4.53`、`jeesa/tongtang-mt:2.4.53`，均支持 `linux/amd64` 和 `linux/arm64`。`latest` 与对应版本清单一致；HomeKit 原生侧车复用 API 镜像。
 
 已有部署保留数据卷及 APP_SECRET，使用原 compose 配置执行 `docker compose pull`、`docker compose up -d`；一体化部署为两条命令均加上 `-f docker-compose.allinone.yml`。静态侧车应一并更新，更新前建议备份数据卷。
 

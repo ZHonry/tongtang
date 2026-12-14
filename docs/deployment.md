@@ -67,12 +67,16 @@ HA 令牌只保存在服务端数据库中，前端与普通用户永远接触�
 
 ## 升级
 
-当前正式版本为 **2.4.52**。一体化、web、api与Matter侧车均提供同版本标签，支持linux/amd64与linux/arm64；HomeKit侧车复用API镜像。一体化部署给以下命令增加 `-f docker-compose.allinone.yml`，静态侧车随同一套compose更新。
+当前正式版本为 **2.4.53**。一体化、Web、API 和 Matter 侧车均提供同版本标签，支持 `linux/amd64` 与 `linux/arm64`；HomeKit 侧车复用 API 镜像。静态侧车请一并更新。
 
-保留既有数据卷、APP_SECRET及网络/端口配置，升级前备份数据；请勿删除数据卷。可将compose中的镜像固定为 `:2.4.52`，避免后续latest变化。
+升级前备份数据，保留既有数据卷、`APP_SECRET` 及网络和端口配置。可将 Compose 中所用镜像的标签统一固定为 `:2.4.53`，避免随 `latest` 变化。按原部署方式选择以下一组命令：
 
 ```bash
+# 分体部署
 docker compose pull && docker compose up -d
+
+# 一体化部署
+docker compose -f docker-compose.allinone.yml pull && docker compose -f docker-compose.allinone.yml up -d
 ```
 
 数据库结构变更会在启动时自动迁移，无需手工操作。升级后浏览器强刷一次
